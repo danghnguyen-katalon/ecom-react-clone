@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Frame - Inner</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 12px; color: #212529; }
+    h3 { margin: 0 0 8px; font-size: 1rem; }
+    #inner-status { font-weight: 600; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h3 id="inner-heading">Child frame (nested)</h3>
+  <label><input type="checkbox" id="inner-checkbox" /> Check me</label>
+  <span id="inner-status">Unchecked</span>
+  <script>
+    document.getElementById("inner-checkbox").addEventListener("change", function (e) {
+      document.getElementById("inner-status").textContent = e.target.checked ? "Checked" : "Unchecked";
+    });
+  </script>
+</body>
+</html>

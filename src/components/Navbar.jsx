@@ -38,6 +38,11 @@ const Navbar = () => {
                         <li className="nav-item">
                             <NavLink className="nav-link" to="/contact">Contact</NavLink>
                         </li>
+                        <li className="nav-item">
+                            <NavLink className="nav-link text-nowrap" to="/playground" id="nav-playground">
+                                <i className="fa fa-flask me-1" aria-hidden="true"></i>Test Playground
+                            </NavLink>
+                        </li>
                     </ul>
                     <div className="buttons text-center">
                         {authState.isAuthenticated ? (

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Frame - Outer</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 16px; background: #e7f1ff; color: #212529; }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    iframe { width: 100%; height: 150px; border: 2px dashed #0d6efd; background: #fff; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h3 id="outer-heading">Parent frame</h3>
+  <p id="outer-text">This frame contains another frame below.</p>
+  <iframe id="frame-inner" name="innerFrame" title="Inner frame" src="inner.html"></iframe>
+</body>
+</html>
