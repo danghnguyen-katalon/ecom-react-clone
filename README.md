@@ -15,6 +15,12 @@ A Ecommerce Website made with React.js Framework.
 
 ![App Screenshot](https://i.ibb.co/fQ293tm/image.png)
 
+## Test Playground
+
+The app includes a **Test Playground** at `/playground` for practicing manual test cases and test automation (Katalon Studio, TrueTest). It has 8 modules: Form Elements, Buttons & Links, Alerts/Frames/Windows, Dynamic Content & Waits, Web Tables, Mouse & Keyboard, UI Widgets and Tricky Locators.
+
+The practice guide, with suggested test cases and sample Katalon scripts, is in [docs/TEST-PLAYGROUND-GUIDE.md](docs/TEST-PLAYGROUND-GUIDE.md) (Vietnamese).
+
 ## Run Locally
 
 Clone the project

@@ -1,0 +1,4 @@
+order_id,customer,status,total
+ORD-1001,Alice Nguyen,Delivered,57.50
+ORD-1002,Bob Tran,Pending,95.00
+ORD-1003,Carol Le,Shipped,132.50

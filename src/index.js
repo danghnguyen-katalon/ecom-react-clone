@@ -19,6 +19,18 @@ import {
 	Checkout,
 	PageNotFound,
 } from "./pages";
+import {
+	PlaygroundHome,
+	FormElements,
+	ButtonsLinks,
+	AlertsFramesWindows,
+	DynamicWaits,
+	WebTables,
+	MouseKeyboard,
+	Widgets,
+	TrickyLocators,
+	ChildWindow,
+} from "./pages/playground";
 import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from "react-hot-toast";
 
@@ -38,6 +50,16 @@ root.render(
 					<Route path="/login" element={<Login />} />
 					<Route path="/register" element={<Register />} />
 					<Route path="/checkout" element={<Checkout />} />
+					<Route path="/playground" element={<PlaygroundHome />} />
+					<Route path="/playground/forms" element={<FormElements />} />
+					<Route path="/playground/buttons" element={<ButtonsLinks />} />
+					<Route path="/playground/alerts-frames-windows" element={<AlertsFramesWindows />} />
+					<Route path="/playground/waits" element={<DynamicWaits />} />
+					<Route path="/playground/tables" element={<WebTables />} />
+					<Route path="/playground/mouse-keyboard" element={<MouseKeyboard />} />
+					<Route path="/playground/widgets" element={<Widgets />} />
+					<Route path="/playground/tricky-locators" element={<TrickyLocators />} />
+					<Route path="/playground/child-window" element={<ChildWindow />} />
 					<Route path="*" element={<PageNotFound />} />
 					<Route path="/product/*" element={<PageNotFound />} />
 				</Routes>
