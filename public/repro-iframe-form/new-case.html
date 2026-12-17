@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Start New Case (iframe form repro)</title>
+  <!-- Repro page: a parent page whose case form lives in a same-origin iframe.
+       Same layout as the page in KSR-12752: blocking scripts in head, then the agent snippet (async defer). -->
+  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="https://code.jquery.com/jquery-migrate-3.0.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer async client-code="KA-1726647-04" src="https://static.katalon.com/libs/traffic-agent/v1/traffic-agent.min.js"></script>
+  <style>body{font-family:system-ui,sans-serif;margin:0}header{padding:12px 16px;background:#1f3b57;color:#fff}#CossScreenFrame{border:0;width:100%;height:620px}</style>
+</head>
+<body id="new-case-parent">
+  <form id="form1" action="#" onsubmit="return false">
+    <header><h2 style="margin:0">Start New Case</h2></header>
+    <iframe id="CossScreenFrame" name="CossScreenFrame" src="case-information.html" title="Case information"></iframe>
+  <iframe id="iFrameModal" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe2" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe3" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe4" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe5" style="border: none; width: 100%;" title="modal"></iframe>
+  </form>
+</body>
+</html>
