@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Case Information (iframe form repro)</title>
+  <!-- Loaded inside #CossScreenFrame of new-case.html. Blocking scripts in head, then the agent snippet (async defer). -->
+  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="https://code.jquery.com/jquery-migrate-3.0.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Variant: a page script declares a global postMessage that forwards to the parent, as some legacy form pages do. -->
+  <script>
+    function postMessage(message, targetOrigin) {
+      parent.postMessage(message, targetOrigin);
+    }
+  </script>
+  <script defer async client-code="KA-1726647-04" src="https://static.katalon.com/libs/traffic-agent/v1/traffic-agent.min.js"></script>
+  <style>body{font-family:system-ui,sans-serif;margin:16px}label{display:block;margin-top:10px;font-weight:600}.form-control{padding:6px 10px;border:1px solid #ced4da;border-radius:4px;width:260px}.is-required{border-left:3px solid #c0392b}</style>
+</head>
+<body id="new-case">
+  <div id="container">
+    <form id="Form1" action="#" onsubmit="return false">
+      <input type="hidden" id="__CSRFTOKEN" value="" />
+      <input type="hidden" id="__LASTFOCUS" value="" />
+      <div>
+        <div>
+          <label for="txtFirstName">First Name</label>
+          <input type="text" id="txtFirstName" class="form-control is-required" required />
+          <label for="txtMiddleName">Middle Name</label>
+          <input type="text" id="txtMiddleName" class="form-control" />
+          <label for="txtLastName">Last Name</label>
+          <input type="text" id="txtLastName" class="form-control is-required" required />
+          <label for="txtBirthDate">Birth Date</label>
+          <input type="text" id="txtBirthDate" class="form-control" placeholder="MM/DD/YYYY" />
+          <label for="txtAge">Age</label>
+          <input type="number" id="txtAge" class="form-control" />
+          <label for="ddlGender">Gender</label>
+          <select id="ddlGender" class="form-control"><option value="">Select</option><option>Female</option><option>Male</option></select>
+          <label for="txtCaseDescription">Case Description</label>
+          <input type="text" id="txtCaseDescription" class="form-control" />
+        </div>
+      </div>
+    </form>
+  <iframe id="iFrameModal" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe2" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe3" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe4" style="border: none; width: 100%;" title="modal"></iframe>
+  <iframe id="modalIframe5" style="border: none; width: 100%;" title="modal"></iframe>
+    <iframe id="DivShim" title="shim" style="display:none"></iframe>
+  </div>
+</body>
+</html>
