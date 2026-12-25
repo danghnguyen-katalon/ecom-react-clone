@@ -6,6 +6,7 @@
      ?v=C  table,    class never changes      ?v=D  table,    class changes on hover and focus
      In B and D the hover class stays while the pointer is on the field, so click and type differ in class only.
      Add &swap=1 to remove the hover class on focus: then the CSS locator differs too.
+     The table is a layout table (role=presentation) and each field has a data-testid, so the Smart Locators stay the same for click and type.
      Same four fields in every variant. The field names are plain text, not <label for>, so no locator can use them.
      No customer data. Load the agent with &cc=CLIENT_CODE of a Katalon-owned AUT. -->
 <script>(function(){var c=new URLSearchParams(location.search).get('cc');if(!c)return;var s=document.createElement('script');s.async=true;s.setAttribute('client-code',c);s.src='https://static.katalon.com/libs/traffic-agent/v1/traffic-agent.min.js';document.head.appendChild(s)})();</script>
@@ -25,8 +26,8 @@
  var V=(new URLSearchParams(location.search).get('v')||'D').toUpperCase(), T={A:'A: no table, fixed class',B:'B: no table, changing class',C:'C: table, fixed class',D:'D: table, changing class'};
  var inTable=V==='C'||V==='D', changing=V==='B'||V==='D', swap=new URLSearchParams(location.search).has('swap'), F=[['policyNumber','Policy #',101],['firstName','First Name',117],['lastName','Last Name',118],['birthDate','Birth Date',122]];
  document.getElementById('t').textContent=T[V]; Object.keys(T).forEach(function(k){var a=document.createElement('a');a.href='?v='+k+(new URLSearchParams(location.search).get('cc')?'&cc='+new URLSearchParams(location.search).get('cc'):'');a.textContent=k;if(k===V)a.className='on';document.getElementById('nav').appendChild(a)});
- var f=function(x){return '<input id="TextBox_'+x[2]+'" datafield="'+x[0]+'" class="rsx-TextBox required" type="text" autocomplete="off">'}, l=function(x){return '<span class="lb">'+x[1]+'</span>'};
- document.getElementById('host').innerHTML=inTable?'<table class="layout"><tbody>'+F.map(function(x){return '<tr><td>'+l(x)+'</td><td><span>'+f(x)+'</span></td></tr>'}).join('')+'</tbody></table>':F.map(function(x){return '<div class="row">'+l(x)+'<span>'+f(x)+'</span></div>'}).join('');
+ var f=function(x){return '<input id="TextBox_'+x[2]+'" datafield="'+x[0]+'" data-testid="'+x[0]+'" class="rsx-TextBox required" type="text" autocomplete="off">'}, l=function(x){return '<span class="lb">'+x[1]+'</span>'};
+ document.getElementById('host').innerHTML=inTable?'<table class="layout" role="presentation"><tbody>'+F.map(function(x){return '<tr><td>'+l(x)+'</td><td><span>'+f(x)+'</span></td></tr>'}).join('')+'</tbody></table>':F.map(function(x){return '<div class="row">'+l(x)+'<span>'+f(x)+'</span></div>'}).join('');
  var log=document.getElementById('classLog'), show=function(el,why){log.textContent=(el.getAttribute('datafield')+'  ['+why+']  class="'+el.className+'"\n'+log.textContent).slice(0,900)};
  document.querySelectorAll('.rsx-TextBox').forEach(function(el){
   el.addEventListener('mousedown',function(){show(el,'mousedown')}); el.addEventListener('input',function(){if(el.value.length===1)show(el,'typing')});
