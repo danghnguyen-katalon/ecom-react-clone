@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form layout A/B | object matching test page</title>
+<!-- Test page for one question: does an HTML table around a field change how click and type are matched?
+     ?v=A  no table, class never changes      ?v=B  no table, class changes on hover and focus
+     ?v=C  table,    class never changes      ?v=D  table,    class changes on hover and focus
+     In B and D the hover class stays while the pointer is on the field, so click and type differ in class only.
+     Add &swap=1 to remove the hover class on focus: then the CSS locator differs too.
+     Same four fields in every variant. The field names are plain text, not <label for>, so no locator can use them.
+     No customer data. Load the agent with &cc=CLIENT_CODE of a Katalon-owned AUT. -->
+<script>(function(){var c=new URLSearchParams(location.search).get('cc');if(!c)return;var s=document.createElement('script');s.async=true;s.setAttribute('client-code',c);s.src='https://static.katalon.com/libs/traffic-agent/v1/traffic-agent.min.js';document.head.appendChild(s)})();</script>
+<style>
+ body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;color:#1E2A36;background:#F4F6F8}
+ header{background:#22303D;color:#fff;padding:10px 24px;display:flex;gap:16px;align-items:center} header a{color:#C9D6E2;text-decoration:none;padding:4px 10px} header a.on{color:#fff;border-bottom:2px solid #fff}
+ main{max-width:760px;margin:20px auto;background:#fff;border:1px solid #D5DCE3;border-radius:6px;padding:18px 24px}
+ h1{font-size:18px;margin:0 0 4px} .hint{color:#5A6876;margin:0 0 14px;font-size:14px}
+ table.layout{border-collapse:collapse} table.layout td{padding:7px 14px 7px 0;border:1px dashed #B9C6D3;padding-left:10px} .row{margin:10px 0} .row .lb{display:inline-block;width:120px}
+ .rsx-TextBox{width:240px;padding:7px 9px;border:1px solid #B8C3CE;border-radius:3px;font:inherit}
+ .rsx-TextBox.rsxHover{border-color:#E07B2E;box-shadow:0 0 0 2px #FBE3D0} .rsx-TextBox.rsxFocus{border-color:#1F5FD1;box-shadow:0 0 0 2px #CFE0FF}
+ #classLog{font:12px ui-monospace,Menlo,monospace;color:#33475B;margin-top:16px;white-space:pre-wrap;min-height:90px;border-top:1px solid #E3E8ED;padding-top:10px}
+</style></head><body>
+<header><strong>Object matching A/B</strong><nav id="nav"></nav></header>
+<main><h1 id="t"></h1><p class="hint">Use the mouse: point at a field, click it, then type. Don't use the Tab key.</p><div id="host"></div><div id="classLog" aria-hidden="true"></div></main>
+<script>
+ var V=(new URLSearchParams(location.search).get('v')||'D').toUpperCase(), T={A:'A: no table, fixed class',B:'B: no table, changing class',C:'C: table, fixed class',D:'D: table, changing class'};
+ var inTable=V==='C'||V==='D', changing=V==='B'||V==='D', swap=new URLSearchParams(location.search).has('swap'), F=[['policyNumber','Policy #',101],['firstName','First Name',117],['lastName','Last Name',118],['birthDate','Birth Date',122]];
+ document.getElementById('t').textContent=T[V]; Object.keys(T).forEach(function(k){var a=document.createElement('a');a.href='?v='+k+(new URLSearchParams(location.search).get('cc')?'&cc='+new URLSearchParams(location.search).get('cc'):'');a.textContent=k;if(k===V)a.className='on';document.getElementById('nav').appendChild(a)});
+ var f=function(x){return '<input id="TextBox_'+x[2]+'" datafield="'+x[0]+'" class="rsx-TextBox required" type="text" autocomplete="off">'}, l=function(x){return '<span class="lb">'+x[1]+'</span>'};
+ document.getElementById('host').innerHTML=inTable?'<table class="layout"><tbody>'+F.map(function(x){return '<tr><td>'+l(x)+'</td><td><span>'+f(x)+'</span></td></tr>'}).join('')+'</tbody></table>':F.map(function(x){return '<div class="row">'+l(x)+'<span>'+f(x)+'</span></div>'}).join('');
+ var log=document.getElementById('classLog'), show=function(el,why){log.textContent=(el.getAttribute('datafield')+'  ['+why+']  class="'+el.className+'"\n'+log.textContent).slice(0,900)};
+ document.querySelectorAll('.rsx-TextBox').forEach(function(el){
+  el.addEventListener('mousedown',function(){show(el,'mousedown')}); el.addEventListener('input',function(){if(el.value.length===1)show(el,'typing')});
+  if(!changing)return;
+  el.addEventListener('mouseenter',function(){if(document.activeElement!==el)el.classList.add('rsxHover')}); el.addEventListener('mouseleave',function(){el.classList.remove('rsxHover')});
+  el.addEventListener('focus',function(){if(swap)el.classList.remove('rsxHover');el.classList.add('rsxFocus')}); el.addEventListener('blur',function(){el.classList.remove('rsxFocus')});
+ });
+</script></body></html>
